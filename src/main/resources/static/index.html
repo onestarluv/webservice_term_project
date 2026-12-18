@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>학과 행사 게시판</title>
+  <link rel="stylesheet" href="/board.css">
+  <script src="/board.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrapper top-inner">
+      <a class="brand" href="/">학과 행사 게시판</a>
+      <div id="account" class="actions"></div>
+    </div>
+  </header>
+  <main class="wrapper">
+    <div class="intro">
+      <h1>학과 행사 게시판</h1>
+      <p>학과와 동아리가 여는 특강, 워크숍, 모임을 확인하세요.</p>
+    </div>
+    <nav id="navigation" aria-label="게시판 메뉴" class="tabs"></nav>
+    <p id="notice" role="status" class="notice" hidden></p>
+    <section id="view" aria-label="게시판 내용" aria-busy="true"></section>
+  </main>
+</body>
+</html>

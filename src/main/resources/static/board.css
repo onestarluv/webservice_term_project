@@ -1,0 +1,43 @@
+* { box-sizing: border-box; }
+:root {
+  font-family: system-ui, "Malgun Gothic", sans-serif;
+  color: #17251d;
+  background: #f5f7f2;
+  --green: #22543c;
+  --muted: #4e6156;
+  --line: #cbd6cd;
+}
+body { margin: 0; }
+.wrapper { width: min(900px, calc(100% - 36px)); margin: auto; }
+.top { background: #fff; border-bottom: 1px solid var(--line); }
+.top-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 68px; padding: 10px 0; }
+.brand { color: var(--green); text-decoration: none; font-weight: 760; }
+.intro { padding: clamp(36px, 7vw, 74px) 0 25px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 3.75rem); letter-spacing: -.065em; }
+.intro p { color: var(--muted); margin-top: 12px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 20px; }
+#view { display: grid; gap: 13px; padding-bottom: 48px; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.top .actions { justify-content: flex-end; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; border-radius: 8px; border: 1px solid var(--line); background: #fff; padding: 9px 14px; color: inherit; }
+button:hover { border-color: var(--green); }
+button:disabled { cursor: wait; opacity: .65; }
+button.primary, button[aria-current="page"] { background: var(--green); color: #fff; border-color: var(--green); font-weight: 650; }
+:focus-visible { outline: 2px solid #815500; outline-offset: 3px; }
+.card, .notice { border: 1px solid var(--line); border-radius: 13px; background: #fff; padding: clamp(16px, 3vw, 25px); min-width: 0; }
+.notice { color: var(--green); margin-bottom: 14px; }
+.notice.error { color: #8c2424; border-color: #d5a8a8; }
+.card > * + * { margin-top: 12px; }
+.card p { overflow-wrap: anywhere; }
+.card h3 { overflow-wrap: anywhere; }
+.meta, .empty { color: var(--muted); }
+.body-copy { white-space: pre-wrap; line-height: 1.65; }
+.search { display: flex; gap: 8px; align-items: center; }
+.search input { flex: 1; min-width: 0; }
+form.editor { display: grid; gap: 12px; }
+form.editor > * { margin: 0; }
+label { display: grid; gap: 6px; font-weight: 650; }
+input, textarea { width: 100%; border: 1px solid #a6b7aa; border-radius: 8px; padding: 10px; background: #fff; color: inherit; }
+textarea { resize: vertical; min-height: 160px; }
