@@ -6,8 +6,7 @@ import java.security.Principal;
 import java.util.List;
 import org.gomsv.common.ApiResponse;
 import org.gomsv.domain.Post;
-import org.gomsv.dto.PostCreateRequest;
-import org.gomsv.dto.PostUpdateRequest;
+import org.gomsv.dto.PostRequest;
 import org.gomsv.service.PostService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -44,13 +43,13 @@ public class PostController {
     }
 
     @PostMapping("/posts")
-    public ResponseEntity<ApiResponse<Post>> create(Principal student, @Valid @RequestBody PostCreateRequest request) {
+    public ResponseEntity<ApiResponse<Post>> create(Principal student, @Valid @RequestBody PostRequest request) {
         Post post = posts.create(student.getName(), request);
         return ResponseEntity.created(URI.create("/api/mine/" + post.id())).body(ApiResponse.success(post));
     }
 
     @PutMapping("/posts/{id}")
-    public ApiResponse<Post> edit(@PathVariable long id, Principal student, @Valid @RequestBody PostUpdateRequest request) {
+    public ApiResponse<Post> edit(@PathVariable long id, Principal student, @Valid @RequestBody PostRequest request) {
         return ApiResponse.success(posts.edit(id, student.getName(), request));
     }
 

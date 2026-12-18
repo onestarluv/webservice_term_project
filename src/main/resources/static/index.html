@@ -3,25 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>학과 행사 게시판</title>
+  <title>캠퍼스모아 · 학과 행사 게시판</title>
+  <link rel="preload" href="/assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/board.css">
   <script src="/board.js" defer></script>
 </head>
 <body>
   <header class="top">
-    <div class="wrapper top-inner">
-      <a class="brand" href="/">학과 행사 게시판</a>
-      <div id="account" class="actions"></div>
+    <div class="wrap header">
+      <a class="brand" href="#public" aria-label="캠퍼스모아 홈"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>캠퍼스모아</a>
+      <nav id="navigation" aria-label="게시판 메뉴"></nav>
+      <div id="account" class="row"></div>
     </div>
   </header>
-  <main class="wrapper">
-    <div class="intro">
-      <h1>학과 행사 게시판</h1>
-      <p>학과와 동아리가 여는 특강, 워크숍, 모임을 확인하세요.</p>
-    </div>
-    <nav id="navigation" aria-label="게시판 메뉴" class="tabs"></nav>
-    <p id="notice" role="status" class="notice" hidden></p>
+  <main class="wrap">
+    <section id="hero" hidden>
+      <div>
+        <h1>우리 학과 행사, <em>한눈에</em></h1>
+        <p>특강부터 축제까지, 캠퍼스의 다양한 행사를 만나보세요.</p>
+        <a id="promote" class="btn primary" href="#editor"></a>
+      </div>
+    </section>
     <section id="view" aria-label="게시판 내용" aria-busy="true"></section>
   </main>
+  <dialog id="detail" aria-labelledby="detail-title"></dialog>
+  <div id="notice" role="status" hidden></div>
 </body>
 </html>

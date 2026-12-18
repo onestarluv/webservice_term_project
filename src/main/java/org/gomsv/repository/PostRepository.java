@@ -1,10 +1,12 @@
 package org.gomsv.repository;
 
+import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Optional;
 import org.gomsv.domain.Post;
 import org.gomsv.domain.Post.State;
+import org.gomsv.dto.PostRequest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
@@ -16,7 +18,9 @@ public class PostRepository {
     private static final RowMapper<Post> ROW = (row, index) -> new Post(
             row.getLong("id"), row.getString("author"), row.getString("title"),
             row.getString("content"), State.valueOf(row.getString("state")),
-            row.getObject("created_at", OffsetDateTime.class));
+            row.getObject("created_at", OffsetDateTime.class),
+            row.getString("category") == null ? null : Post.Category.valueOf(row.getString("category")),
+            row.getObject("starts_at", LocalDateTime.class), row.getString("venue"));
 
     private final JdbcTemplate jdbc;
 
@@ -24,15 +28,21 @@ public class PostRepository {
         this.jdbc = jdbc;
     }
 
-    public long create(String author, String title, String content) {
+    public long create(String author, PostRequest input) {
         GeneratedKeyHolder key = new GeneratedKeyHolder();
         jdbc.update(connection -> {
             var insert = connection.prepareStatement(
-                    "INSERT INTO event_posts (author, title, content, state) VALUES (?, ?, ?, 'DRAFT')",
+                    """
+                    INSERT INTO event_posts (author, title, content, state, category, starts_at, venue)
+                    VALUES (?, ?, ?, 'DRAFT', ?, ?, ?)
+                    """,
                     new String[]{"ID"});
             insert.setString(1, author);
-            insert.setString(2, title);
-            insert.setString(3, content);
+            insert.setString(2, input.title());
+            insert.setString(3, input.content());
+            insert.setString(4, input.category() == null ? null : input.category().name());
+            insert.setObject(5, input.startsAt());
+            insert.setString(6, input.venue());
             return insert;
         }, key);
         return key.getKey().longValue();
@@ -58,11 +68,12 @@ public class PostRepository {
         return jdbc.query("SELECT * FROM event_posts WHERE state = 'PENDING' ORDER BY id", ROW);
     }
 
-    public int update(long id, String author, String title, String content) {
+    public int update(long id, String author, PostRequest input) {
         return jdbc.update("""
-                UPDATE event_posts SET title = ?, content = ?
+                UPDATE event_posts SET title = ?, content = ?, category = ?, starts_at = ?, venue = ?
                 WHERE id = ? AND author = ? AND state IN ('DRAFT', 'REJECTED')
-                """, title, content, id, author);
+                """, input.title(), input.content(), input.category() == null ? null : input.category().name(),
+                input.startsAt(), input.venue(), id, author);
     }
 
     public int delete(long id, String author) {

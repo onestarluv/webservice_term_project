@@ -58,7 +58,7 @@ public class SecurityConfig {
     SecurityFilterChain web(HttpSecurity http) throws Exception {
         return http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/index.html", "/board.js", "/board.css", "/error").permitAll()
+                        .requestMatchers("/", "/index.html", "/board.js", "/board.css", "/assets/**", "/error").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/session", "/api/posts", "/api/posts/{id}").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/register").permitAll()
                         .requestMatchers("/api/manage/**").hasRole("ADMIN")

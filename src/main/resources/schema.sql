@@ -14,3 +14,7 @@ CREATE TABLE IF NOT EXISTS event_posts (
 
 CREATE INDEX IF NOT EXISTS event_posts_state ON event_posts(state, id);
 CREATE INDEX IF NOT EXISTS event_posts_author ON event_posts(author, id);
+
+ALTER TABLE event_posts ADD COLUMN IF NOT EXISTS category VARCHAR(24);
+ALTER TABLE event_posts ADD COLUMN IF NOT EXISTS starts_at TIMESTAMP;
+ALTER TABLE event_posts ADD COLUMN IF NOT EXISTS venue VARCHAR(100);

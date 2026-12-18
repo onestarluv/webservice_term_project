@@ -4,8 +4,7 @@ import java.util.List;
 import org.gomsv.common.ErrorMessages;
 import org.gomsv.domain.Post;
 import org.gomsv.domain.Post.State;
-import org.gomsv.dto.PostCreateRequest;
-import org.gomsv.dto.PostUpdateRequest;
+import org.gomsv.dto.PostRequest;
 import org.gomsv.exception.NotFoundException;
 import org.gomsv.repository.PostRepository;
 import org.springframework.http.HttpStatus;
@@ -22,8 +21,8 @@ public class PostService {
         this.posts = posts;
     }
 
-    public Post create(String author, PostCreateRequest input) {
-        return find(posts.create(author, input.title().strip(), input.content().strip()));
+    public Post create(String author, PostRequest input) {
+        return find(posts.create(author, input));
     }
 
     public List<Post> published(String keyword) {
@@ -49,9 +48,9 @@ public class PostService {
     }
 
     @Transactional
-    public Post edit(long id, String author, PostUpdateRequest input) {
+    public Post edit(long id, String author, PostRequest input) {
         owned(id, author);
-        requireChange(posts.update(id, author, input.title().strip(), input.content().strip()),
+        requireChange(posts.update(id, author, input),
                 "초안과 반려된 글만 수정할 수 있습니다.");
         return find(id);
     }
